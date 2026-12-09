@@ -1,7 +1,7 @@
 // Đường Về An Vui: chạy được khi mất mạng. Trang: lấy mạng trước, mất mạng thì dùng bản đã lưu.
-const CACHE = 'dva-d348391ec7';
+const CACHE = 'dva-dabe5ea3e7';
 const CORE = ['/', '/index.html', '/hoc-phap/', '/hoc-phap/cuoc-doi-duc-phat.html', '/hoc-phap/tu-buoc.html', '/hoc-phap/hai-con-duong.html',
-  '/hoc-phap/ke-hoach.html', '/hoc-phap/tri-an-ly-tu.html', '/sos.html', '/goc-chia-se.html', '/tuyen-ngon.html', '/css/vuon.css', '/css/phong.css', '/img/logo-sen.svg'];
+  '/hoc-phap/ke-hoach.html', '/hoc-phap/tri-an-ly-tu.html', '/sos.html', '/goc-chia-se.html', '/chuyen-ke/', '/tuyen-ngon.html', '/css/vuon.css', '/css/phong.css', '/img/logo-sen.svg'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE).catch(() => {}))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('dva-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
