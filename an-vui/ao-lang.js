@@ -40,7 +40,7 @@ function moDau() {
 <p><b>Chỉ cần gọi tên.</b> Bấm nút tên ở dưới ao (Lo, Giận, Muốn, Tiếc, So) khi thấy một bong bóng như thế, nó sẽ tan nhẹ. Để bong bóng tự trôi qua cũng được. Nước trong hẳn thì sen nở.</p>
 <p class="nhat">Vừa chơi vừa thở theo dòng chữ ở mặt ao. Một ván khoảng hai phút.${n ? ` Bạn đã làm nở ${n} bông sen.` : ''}</p>` }),
     el('div', { class: 'hang' }, el('button', { class: 'nut', type: 'button', onclick: choi }, 'Bắt đầu')),
-    el('p', { class: 'nguon', html: 'Gọi đúng tên sợi dây là đã bớt bị kéo. Xem bước 5 và bước 6 trong bài <a href="../hoc-phap/tu-buoc.html">Tự mình bước trên con đường</a>.' }));
+    el('p', { class: 'nguon', html: 'Gọi đúng tên sợi dây là đã bớt bị kéo. Xem bước 5 và bước 6 trong bài <a href="../hoc-phap/tu-buoc.html">Tự mình bước trên con đường</a>. Muốn tập thở dài hơn, mời sang <a href="https://tho.hlvsuckhoe.com/?kt=belly" rel="noopener">ứng dụng hướng dẫn thở</a>.' }));
 }
 function choi() {
   M.innerHTML = '';
