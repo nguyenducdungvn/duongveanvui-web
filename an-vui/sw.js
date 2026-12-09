@@ -1,12 +1,12 @@
-/* Đường Về An Vui – service worker: lưu trò chơi vào máy để chạy offline */
-const CACHE = 'an-vui-v3.1-764b87e7';
-const FILES = ["./", "./icons/apple-touch-icon.png", "./icons/favicon-32.png", "./icons/icon-192.png", "./icons/icon-512-maskable.png", "./icons/icon-512.png", "./index.html", "./manifest.webmanifest", "../css/phong.css"];
-self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
-self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
+/* Góc trò chơi Đường Về An Vui: service worker lưu các trò vào máy để chạy offline */
+const CACHE = 'an-vui-v4-b0351506';
+const FILES = ['./', './index.html', './manifest.webmanifest', './tro.css', './tro.js', '../css/phong.css', '../js/nhan-du-lieu.js', './ao-lang.html', './vuon.html', './mui-ten.html', './ao-mui-ten.html', './dau-chan.html', './lo-trinh.html', './van-tu-tu.html', './bay-hoi.html', './du-lieu-mui-ten.js', './ao-lang.js', './vuon.js', './mui-ten.js', './ao-mui-ten.js', './dau-chan.js', './lo-trinh.js', './van-tu-tu.js', './icons/apple-touch-icon.png', './icons/favicon-32.png', './icons/icon-192.png', './icons/icon-512-maskable.png', './icons/icon-512.png', '../fonts/be-vietnam-pro-latin-400-italic.woff2', '../fonts/be-vietnam-pro-latin-400-normal.woff2', '../fonts/be-vietnam-pro-latin-500-normal.woff2', '../fonts/be-vietnam-pro-latin-600-normal.woff2', '../fonts/be-vietnam-pro-latin-700-normal.woff2', '../fonts/be-vietnam-pro-latin-ext-400-italic.woff2', '../fonts/be-vietnam-pro-latin-ext-400-normal.woff2', '../fonts/be-vietnam-pro-latin-ext-500-normal.woff2', '../fonts/be-vietnam-pro-latin-ext-600-normal.woff2', '../fonts/be-vietnam-pro-latin-ext-700-normal.woff2', '../fonts/be-vietnam-pro-vietnamese-400-italic.woff2', '../fonts/be-vietnam-pro-vietnamese-400-normal.woff2', '../fonts/be-vietnam-pro-vietnamese-500-normal.woff2', '../fonts/be-vietnam-pro-vietnamese-600-normal.woff2', '../fonts/be-vietnam-pro-vietnamese-700-normal.woff2', '../fonts/lora-latin-400-italic.woff2', '../fonts/lora-latin-400-normal.woff2', '../fonts/lora-latin-500-italic.woff2', '../fonts/lora-latin-500-normal.woff2', '../fonts/lora-latin-600-normal.woff2', '../fonts/lora-latin-ext-400-italic.woff2', '../fonts/lora-latin-ext-400-normal.woff2', '../fonts/lora-latin-ext-500-italic.woff2', '../fonts/lora-latin-ext-500-normal.woff2', '../fonts/lora-latin-ext-600-normal.woff2', '../fonts/lora-vietnamese-400-italic.woff2', '../fonts/lora-vietnamese-400-normal.woff2', '../fonts/lora-vietnamese-500-italic.woff2', '../fonts/lora-vietnamese-500-normal.woff2', '../fonts/lora-vietnamese-600-normal.woff2'];
+self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => Promise.all(FILES.map(f => c.add(f).catch(() => null)))).then(() => self.skipWaiting())); });
+self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('an-vui-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
-  const req = e.request; if (req.method !== 'GET' || !/^https?:/.test(req.url)) return;
-  e.respondWith(caches.match(req, { ignoreSearch: new URL(req.url).origin === location.origin }).then(hit => hit || fetch(req).then(res => {
-    if (res && (res.ok || res.type === 'opaque')) { const cp = res.clone(); caches.open(CACHE).then(c => c.put(req, cp)); }
+  const req = e.request; if (req.method !== 'GET' || !/^https?:/.test(req.url) || new URL(req.url).origin !== location.origin) return;
+  e.respondWith(caches.match(req, { ignoreSearch: true }).then(hit => hit || fetch(req).then(res => {
+    if (res && res.ok) { const cp = res.clone(); caches.open(CACHE).then(c => c.put(req, cp)); }
     return res;
   }).catch(() => req.mode === 'navigate' ? caches.match('./index.html') : Response.error())));
 });
